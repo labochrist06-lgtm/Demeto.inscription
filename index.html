@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMETO – École Primaire Bilingue | Inscriptions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:   #1a7a4a;
+      --green2:  #25a86a;
+      --yellow:  #f5c400;
+      --red:     #d93025;
+      --cream:   #fffdf4;
+      --dark:    #0f2e1a;
+      --white:   #ffffff;
+      --shadow:  0 8px 32px rgba(26,122,74,.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(150deg, #0f2e1a 0%, #1a7a4a 55%, #f5c400 100%);
+    }
+
+    /* Decorative blobs */
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(245,196,0,.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(217,48,37,.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* African-inspired pattern overlay */
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 2px, transparent 2px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 2px, transparent 2px, transparent 20px);
+      pointer-events: none;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(15,46,26,.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--yellow);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .nav-logo {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow), var(--green2));
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--dark);
+      box-shadow: 0 0 0 3px rgba(245,196,0,.4);
+    }
+
+    .nav-title { color: var(--white); font-size: 1.1rem; font-weight: 800; letter-spacing: .05em; }
+    .nav-subtitle { color: var(--yellow); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: rgba(255,255,255,.8); text-decoration: none; font-weight: 700; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
+    nav ul a:hover { color: var(--yellow); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 2rem;
+      animation: fadeUp .9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .35rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    h1 span { color: var(--yellow); }
+
+    .hero-sub {
+      color: rgba(255,255,255,.82);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--yellow);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: .9rem 2.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(245,196,0,.5);
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .9s .4s ease both;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(245,196,0,.7); }
+
+    .hero-flags {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: .75rem;
+      color: rgba(255,255,255,.65);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      animation: fadeUp .9s .6s ease both;
+    }
+
+    .flag { font-size: 1.8rem; }
+
+    /* ── STATS BAND ── */
+    .stats {
+      background: var(--green);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat {
+      flex: 1; min-width: 160px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.15);
+      animation: fadeUp .6s ease both;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .stat-label { color: rgba(255,255,255,.8); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+
+    .section-label {
+      display: inline-block;
+      color: var(--green2);
+      font-weight: 800;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .lead { color: #4a6155; font-size: 1.05rem; line-height: 1.75; max-width: 640px; }
+
+    /* ── WHY DEMETO ── */
+    #pourquoi {
+      background: var(--white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .why-card {
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 1.5rem;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+    }
+    .why-card:hover {
+      border-color: var(--green2);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .why-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .why-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: .5rem; }
+    .why-card p  { font-size: .9rem; color: #4a6155; line-height: 1.65; }
+
+    /* ── NIVEAUX ── */
+    #niveaux { background: var(--cream); }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .level-card {
+      border-radius: 1.25rem;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: transform .25s;
+    }
+    .level-card:hover { transform: scale(1.04); }
+    .level-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.15);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .level-card:hover::after { opacity: 1; }
+
+    .lc-1 { background: linear-gradient(135deg, #e91e8c, #f06292); }
+    .lc-2 { background: linear-gradient(135deg, #c2185b, #e91e63); }
+    .lc-3 { background: linear-gradient(135deg, #7b1fa2, #ab47bc); }
+    .lc-4 { background: linear-gradient(135deg, #1a7a4a, #25a86a); }
+    .lc-5 { background: linear-gradient(135deg, #c9a000, #f5c400); color: var(--dark); }
+    .lc-6 { background: linear-gradient(135deg, #d93025, #f25b4e); }
+    .lc-7 { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+    .lc-8 { background: linear-gradient(135deg, #00838f, #26c6da); }
+    .lc-9 { background: linear-gradient(135deg, #2e7d32, #66bb6a); }
+    .lc-10{ background: linear-gradient(135deg, #0f2e1a, #1a7a4a); }
+
+    .level-card .lv-icon { font-size: 2rem; margin-bottom: .6rem; }
+    .level-card h3 { font-weight: 800; font-size: 1rem; margin-bottom: .25rem; }
+    .level-card .lv-sub { font-size: .72rem; opacity: .75; font-style: italic; margin-bottom: .35rem; }
+    .level-card p  { font-size: .78rem; opacity: .85; line-height: 1.5; }
+
+    /* Section badge inside levels */
+    .levels-section-title {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: .5rem 0 .25rem;
+    }
+    .levels-section-title span {
+      font-weight: 800;
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: .3rem 1rem;
+      border-radius: 999px;
+    }
+    .badge-maternelle { background: rgba(233,30,140,.15); color: #e91e8c; border: 1.5px solid #e91e8c; }
+    .badge-primaire   { background: rgba(26,122,74,.15);  color: var(--green); border: 1.5px solid var(--green); }
+    .levels-section-title::before,
+    .levels-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0,0,0,.1);
+    }
+
+    /* ── FORM ── */
+    #inscription {
+      background: linear-gradient(160deg, var(--green) 0%, #0f2e1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #inscription::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,196,0,.12) 0%, transparent 70%);
+      top: -150px; right: -200px;
+      pointer-events: none;
+    }
+
+    #inscription .section-label { color: var(--yellow); }
+    #inscription h2 { color: var(--white); }
+    #inscription .lead { color: rgba(255,255,255,.75); }
+
+    .form-container {
+      max-width: 860px;
+      margin: 3rem auto 0;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      color: rgba(255,255,255,.85);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    label span { color: var(--yellow); margin-left: 2px; }
+
+    input, select, textarea {
+      background: rgba(255,255,255,.1);
+      border: 1.5px solid rgba(255,255,255,.2);
+      border-radius: .75rem;
+      padding: .8rem 1rem;
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.4); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--yellow);
+      background: rgba(255,255,255,.15);
+    }
+
+    select option { background: var(--dark); color: var(--white); }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    .form-divider {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: .5rem 0;
+    }
+    .form-divider span {
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .form-divider::before, .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,.2);
+    }
+
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 24px rgba(245,196,0,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(245,196,0,.6); }
+
+    /* ── SUCCESS MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.65);
+      z-index: 999;
+      place-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.active { display: grid; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 2rem;
+      padding: 3rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,.3);
+      animation: popIn .35s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.75); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green); margin-bottom: .75rem; }
+    .modal p  { color: #4a6155; line-height: 1.7; margin-bottom: 1.5rem; }
+    .modal-close {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: .75rem 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--green2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--yellow);
+      margin-bottom: .5rem;
+    }
+
+    footer p { font-size: .85rem; line-height: 1.7; }
+    footer a { color: var(--yellow); text-decoration: none; }
+    .footer-sep { margin: 1.5rem auto; max-width: 200px; height: 2px; background: linear-gradient(90deg, transparent, var(--yellow), transparent); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .form-container { padding: 2rem 1.25rem; }
+      .stat { min-width: 130px; }
+    }
+
+    /* ── KENTE RIBBON ── */
+    .kente {
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green)    0px,  var(--green)    25px,
+        var(--yellow)   25px, var(--yellow)   50px,
+        var(--red)      50px, var(--red)      75px,
+        #000            75px, #000            88px,
+        var(--green)    88px, var(--green)    100px
+      );
+      background-size: 100px 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo">D</div>
+      <div>
+        <div class="nav-title">DEMETO</div>
+        <div class="nav-subtitle">École Bilingue · Cameroun</div>
+      </div>
+    </div>
+    <ul>
+      <li><a href="#pourquoi">Notre École</a></li>
+      <li><a href="#niveaux">Niveaux</a></li>
+      <li><a href="#inscription">Inscription</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero-content">
+      <div class="hero-badge">🌿 Inscriptions 2024–2025 Ouvertes</div>
+      <h1>Bienvenue à<br /><span>l'École DEMETO</span></h1>
+      <p class="hero-sub">
+        Une école primaire bilingue d'excellence au Cameroun, où chaque enfant
+        grandit, apprend et s'épanouit dans un environnement bienveillant et stimulant.
+      </p>
+      <a href="#inscription" class="hero-cta">
+        ✏️ S'inscrire Maintenant
+      </a>
+    </div>
+    <div class="hero-flags">
+      <span class="flag">🇨🇲</span>
+      Français &amp; Anglais &nbsp;|&nbsp; Excellence &amp; Bienveillance
+      <span class="flag">🇬🇧</span>
+    </div>
+  </header>
+
+  <!-- KENTE RIBBON -->
+  <div class="kente"></div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal"><span class="stat-num">500+</span><span class="stat-label">Élèves Inscrits</span></div>
+    <div class="stat reveal"><span class="stat-num">40+</span><span class="stat-label">Enseignants Qualifiés</span></div>
+    <div class="stat reveal"><span class="stat-num">2</span><span class="stat-label">Langues d'Enseignement</span></div>
+    <div class="stat reveal"><span class="stat-num">15+</span><span class="stat-label">Années d'Excellence</span></div>
+    <div class="stat reveal"><span class="stat-num">95%</span><span class="stat-label">Taux de Réussite</span></div>
+  </div>
+
+  <!-- KENTE RIBBON -->
+  <div class="kente"></div>
+
+  <!-- POURQUOI DEMETO -->
+  <section id="pourquoi">
+    <div style="max-width:1100px;margin:0 auto">
+      <span class="section-label reveal">Notre Engagement</span>
+      <h2 class="reveal">Pourquoi choisir DEMETO ?</h2>
+      <p class="lead reveal">
+        L'École DEMETO offre une éducation bilingue de qualité, alliant rigueur académique
+        et épanouissement personnel, dans le respect des valeurs africaines et de l'ouverture sur le monde.
+      </p>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">🗣️</div>
+          <h3>Enseignement Bilingue</h3>
+          <p>Cours dispensés en Français et en Anglais dès la maternelle pour une maîtrise parfaite des deux langues officielles.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">📚</div>
+          <h3>Programme d'Excellence</h3>
+          <p>Curriculum conforme aux normes nationales camerounaises enrichi d'activités pédagogiques innovantes.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🎨</div>
+          <h3>Activités Parascolaires</h3>
+          <p>Sport, arts, musique africaine, théâtre bilingue — pour développer les talents de chaque enfant.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🏫</div>
+          <h3>Infrastructures Modernes</h3>
+          <p>Salles de classe équipées, bibliothèque, salle informatique, terrain de jeux sécurisé et cantine scolaire.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">👩‍🏫</div>
+          <h3>Corps Enseignant Qualifié</h3>
+          <p>Enseignants diplômés et formés continuellement pour garantir un encadrement pédagogique de qualité.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">🤝</div>
+          <h3>Suivi Personnalisé</h3>
+          <p>Un suivi individuel de chaque élève avec des réunions régulières parents-professeurs et un bulletin numérique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NIVEAUX -->
+  <section id="niveaux">
+    <div style="max-width:1100px;margin:0 auto">
+      <span class="section-label reveal">Organisation Scolaire</span>
+      <h2 class="reveal">Nos Niveaux d'Enseignement</h2>
+      <p class="lead reveal">De la maternelle (Pre-Nursery) au CM2 (Class 6), nous accompagnons votre enfant bilingue à chaque étape de son développement.</p>
+      <div class="levels-grid">
+
+        <!-- MATERNELLE -->
+        <div class="levels-section-title reveal">
+          <span class="badge-maternelle">🌸 Maternelle / Nursery</span>
+        </div>
+
+        <div class="level-card lc-1 reveal">
+          <div class="lv-icon">🍼</div>
+          <h3>Petite Section</h3>
+          <div class="lv-sub">Pre-Nursery</div>
+          <p>Éveil sensoriel, socialisation et premiers apprentissages</p>
+        </div>
+        <div class="level-card lc-2 reveal">
+          <div class="lv-icon">🎨</div>
+          <h3>Moyenne Section</h3>
+          <div class="lv-sub">Nursery 1</div>
+          <p>Développement du langage, motricité et créativité</p>
+        </div>
+        <div class="level-card lc-3 reveal">
+          <div class="lv-icon">🌈</div>
+          <h3>Grande Section</h3>
+          <div class="lv-sub">Nursery 2</div>
+          <p>Préparation à la lecture, l'écriture et les chiffres</p>
+        </div>
+
+        <!-- PRIMAIRE -->
+        <div class="levels-section-title reveal">
+          <span class="badge-primaire">📚 Primaire / Primary</span>
+        </div>
+
+        <div class="level-card lc-4 reveal">
+          <div class="lv-icon">🌱</div>
+          <h3>SIL / Class 1</h3>
+          <div class="lv-sub">Section d'Initiation</div>
+          <p>Initiation à la lecture, l'écriture et les mathématiques</p>
+        </div>
+        <div class="level-card lc-5 reveal">
+          <div class="lv-icon">📖</div>
+          <h3>CP / Class 2</h3>
+          <div class="lv-sub">Cours Préparatoire</div>
+          <p>Consolidation de la lecture et des opérations de base</p>
+        </div>
+        <div class="level-card lc-6 reveal">
+          <div class="lv-icon">✏️</div>
+          <h3>CE1 / Class 3</h3>
+          <div class="lv-sub">Cours Élémentaire 1</div>
+          <p>Approfondissement bilingue et éveil scientifique</p>
+        </div>
+        <div class="level-card lc-7 reveal">
+          <div class="lv-icon">🔬</div>
+          <h3>CE2 / Class 4</h3>
+          <div class="lv-sub">Cours Élémentaire 2</div>
+          <p>Sciences, expression orale et rédaction bilingue</p>
+        </div>
+        <div class="level-card lc-8 reveal">
+          <div class="lv-icon">🌍</div>
+          <h3>CM1 / Class 5</h3>
+          <div class="lv-sub">Cours Moyen 1</div>
+          <p>Histoire du Cameroun, géographie et langues approfondies</p>
+        </div>
+        <div class="level-card lc-9 reveal">
+          <div class="lv-icon">🏆</div>
+          <h3>CM2 / Class 6</h3>
+          <div class="lv-sub">Cours Moyen 2</div>
+          <p>Préparation au CEPE et aux examens d'entrée en 6ème</p>
+        </div>
+        <div class="level-card lc-10 reveal" style="grid-column: span 1;">
+          <div class="lv-icon">🎓</div>
+          <h3>CEPE / FSLC</h3>
+          <div class="lv-sub">Certificat de fin d'études</div>
+          <p>Taux de réussite de 95% ces 5 dernières années</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KENTE RIBBON -->
+  <div class="kente"></div>
+
+  <!-- INSCRIPTION FORM -->
+  <section id="inscription">
+    <div style="max-width:900px;margin:0 auto;position:relative;z-index:2">
+      <span class="section-label reveal">Dossier d'Inscription</span>
+      <h2 class="reveal">Inscrivez Votre Enfant</h2>
+      <p class="lead reveal">
+        Remplissez ce formulaire pour soumettre votre demande d'inscription.
+        Notre équipe vous contactera dans les 48h pour confirmer votre dossier.
+      </p>
+
+      <div class="form-container reveal">
+        <form id="inscriptionForm" novalidate>
+          <div class="form-grid">
+
+            <!-- ÉLÈVE -->
+            <div class="form-divider">
+              <span>👦 Informations sur l'Élève</span>
+            </div>
+
+            <div class="form-group">
+              <label>Nom de l'élève <span>*</span></label>
+              <input type="text" name="nom" placeholder="Ex: KAMGA" required />
+            </div>
+            <div class="form-group">
+              <label>Prénom(s) <span>*</span></label>
+              <input type="text" name="prenom" placeholder="Ex: Jean-Pierre" required />
+            </div>
+            <div class="form-group">
+              <label>Date de naissance <span>*</span></label>
+              <input type="date" name="dateNaissance" required />
+            </div>
+            <div class="form-group">
+              <label>Sexe <span>*</span></label>
+              <select name="sexe" required>
+                <option value="">-- Sélectionner --</option>
+                <option value="M">Masculin</option>
+                <option value="F">Féminin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Lieu de naissance <span>*</span></label>
+              <input type="text" name="lieuNaissance" placeholder="Ex: Douala" required />
+            </div>
+            <div class="form-group">
+              <label>Nationalité <span>*</span></label>
+              <input type="text" name="nationalite" placeholder="Ex: Camerounaise" required value="Camerounaise" />
+            </div>
+            <div class="form-group">
+              <label>Classe demandée <span>*</span></label>
+              <select name="classe" required>
+                <option value="">-- Choisir un niveau --</option>
+                <optgroup label="🌸 Maternelle / Nursery">
+                  <option value="PS">Petite Section / Pre-Nursery</option>
+                  <option value="MS">Moyenne Section / Nursery 1</option>
+                  <option value="GS">Grande Section / Nursery 2</option>
+                </optgroup>
+                <optgroup label="📚 Primaire / Primary">
+                  <option value="SIL">SIL / Class 1</option>
+                  <option value="CP">CP / Class 2</option>
+                  <option value="CE1">CE1 / Class 3</option>
+                  <option value="CE2">CE2 / Class 4</option>
+                  <option value="CM1">CM1 / Class 5</option>
+                  <option value="CM2">CM2 / Class 6</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ancienne école (si applicable)</label>
+              <input type="text" name="ancienneEcole" placeholder="Laisser vide si nouveau" />
+            </div>
+
+            <!-- PARENT -->
+            <div class="form-divider">
+              <span>👨‍👩‍👦 Informations des Parents / Tuteurs</span>
+            </div>
+
+            <div class="form-group">
+              <label>Nom du père / tuteur <span>*</span></label>
+              <input type="text" name="nomPere" placeholder="Ex: KAMGA Paul" required />
+            </div>
+            <div class="form-group">
+              <label>Nom de la mère / tutrice <span>*</span></label>
+              <input type="text" name="nomMere" placeholder="Ex: TCHOUAKE Marie" required />
+            </div>
+            <div class="form-group">
+              <label>Téléphone principal <span>*</span></label>
+              <input type="tel" name="telephone" placeholder="Ex: +237 6XX XXX XXX" required />
+            </div>
+            <div class="form-group">
+              <label>Téléphone secondaire</label>
+              <input type="tel" name="telephone2" placeholder="Ex: +237 6XX XXX XXX" />
+            </div>
+            <div class="form-group full">
+              <label>Adresse email <span>*</span></label>
+              <input type="email" name="email" placeholder="exemple@email.com" required />
+            </div>
+            <div class="form-group full">
+              <label>Quartier / Adresse de résidence <span>*</span></label>
+              <input type="text" name="adresse" placeholder="Ex: Bastos, Rue des Écoles, Yaoundé" required />
+            </div>
+            <div class="form-group">
+              <label>Profession du père</label>
+              <input type="text" name="professionPere" placeholder="Ex: Ingénieur" />
+            </div>
+            <div class="form-group">
+              <label>Profession de la mère</label>
+              <input type="text" name="professionMere" placeholder="Ex: Médecin" />
+            </div>
+
+            <!-- MEDICAL -->
+            <div class="form-divider">
+              <span>🏥 Informations Médicales</span>
+            </div>
+
+            <div class="form-group full">
+              <label>Allergies ou maladies connues</label>
+              <textarea name="allergies" placeholder="Décrivez toute allergie, maladie chronique ou besoin médical particulier de l'enfant. Écrivez 'Aucune' si pas de problème connu."></textarea>
+            </div>
+
+            <!-- DOCS -->
+            <div class="form-divider">
+              <span>📋 Documents à fournir</span>
+            </div>
+
+            <div class="form-group full" style="background:rgba(245,196,0,.1);border-radius:1rem;padding:1.25rem;border:1px solid rgba(245,196,0,.3);">
+              <p style="color:rgba(255,255,255,.85);font-size:.9rem;line-height:1.8;">
+                📄 Extrait d'acte de naissance (copie)<br/>
+                📸 4 Photos d'identité récentes<br/>
+                📃 Bulletin de notes de l'année précédente (si applicable)<br/>
+                💉 Carnet de vaccination à jour<br/>
+                🪪 Photocopie CNI d'un parent / tuteur
+              </p>
+            </div>
+
+            <div class="form-group full">
+              <label>Commentaires ou questions</label>
+              <textarea name="commentaires" placeholder="Avez-vous des questions ou des informations complémentaires à nous transmettre ?"></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="submit-btn">
+            ✅ Soumettre ma Demande d'Inscription
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL SUCCESS -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h3>Inscription Reçue !</h3>
+      <p>
+        Merci pour votre confiance. Votre demande d'inscription a été soumise avec succès.
+        Notre équipe vous contactera dans les <strong>48 heures</strong> pour confirmer
+        le dossier et vous communiquer les étapes suivantes.
+        <br/><br/>
+        Bienvenue dans la famille <strong>DEMETO</strong> ! 🌿
+      </p>
+      <button class="modal-close" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+
+  <!-- KENTE RIBBON -->
+  <div class="kente"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">DEMETO</div>
+    <p>École Primaire Bilingue d'Excellence · Cameroun</p>
+    <div class="footer-sep"></div>
+    <p>
+      📍 Yaoundé, Cameroun &nbsp;|&nbsp;
+      📞 <a href="tel:+237600000000">+237 6 00 000 000</a> &nbsp;|&nbsp;
+      ✉️ <a href="mailto:contact@ecoledemeto.cm">contact@ecoledemeto.cm</a>
+    </p>
+    <p style="margin-top:1.5rem;font-size:.78rem;opacity:.5;">
+      © 2024 École DEMETO – Tous droits réservés
+    </p>
+  </footer>
+
+  <script>
+    // ── Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Formspree integration
+    // 🔴 IMPORTANT : remplace YOUR_FORM_ID ci-dessous par ton vrai ID Formspree
+    const FORMSPREE_ID = "YOUR_FORM_ID";
+
+    const form = document.getElementById('inscriptionForm');
+    const submitBtn = form.querySelector('.submit-btn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Validation des champs obligatoires
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          valid = false;
+          field.style.borderColor = '#f25b4e';
+          field.addEventListener('input', () => field.style.borderColor = '', { once: true });
+        }
+      });
+      if (!valid) return;
+
+      // Vérification que l'ID Formspree est configuré
+      if (FORMSPREE_ID === "YOUR_FORM_ID") {
+        alert("⚠️ Configure d'abord ton ID Formspree dans le code (voir instructions).");
+        return;
+      }
+
+      // Bouton loading
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '⏳ Envoi en cours...';
+
+      try {
+        const data = new FormData(form);
+        const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          document.getElementById('successModal').classList.add('active');
+          form.reset();
+        } else {
+          const json = await response.json();
+          alert("Erreur lors de l'envoi : " + (json.error || "Réessayez plus tard."));
+        }
+      } catch (err) {
+        alert("Erreur réseau. Vérifiez votre connexion et réessayez.");
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '✅ Soumettre ma Demande d\'Inscription';
+    });
+
+    function closeModal() {
+      document.getElementById('successModal').classList.remove('active');
+    }
+
+    document.getElementById('successModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
